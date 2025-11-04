@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Christening of Reign Marcuz - Invitation</title>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:wght@400;500;600&family=League+Spartan:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --sky-light:#b3e5fc;
+      --sky-deep:#0277bd;
+      --accent:#0288d1;
+      --card-bg:#ffffff;
+    }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body {
+      font-family:"Poppins",system-ui;
+      background:linear-gradient(to bottom,var(--sky-light),#e1f5fe);
+      color:#19324a;
+      padding-bottom:48px;
+      overflow-x:hidden;
+    }
+    .loading-screen {position: fixed;inset: 0;background: white;display: flex;align-items: center;justify-content: center;z-index: 10000;}
+    .loading-screen img {width: 100px;height: 100px;}
+    .loading-screen.hidden {opacity: 0;visibility: hidden;transition: opacity 1s ease, visibility 1s ease;}
+    .cover {position:fixed;inset:0;background:url("https://img.freepik.com/free-vector/hand-painted-pastel-blue-alcohol-ink-design-background_1048-21392.jpg?semt=ais_hybrid&w=740&q=80") center/cover no-repeat;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;z-index:9999;transition:opacity 1s ease, visibility 1s ease;}
+    .cover::after {content:"";position:absolute;inset:0;background:rgba(0,0,0,0.35);}
+    .cover h1 {position:relative;color:#fff;font-family:"Great Vibes",cursive;font-size:40px;z-index:1;text-shadow:0 4px 10px rgba(0,0,0,0.5);}
+    .cover button {position:relative;margin-top:20px;z-index:1;padding:12px 28px;border:2px solid #ffffff;border-radius:10px;background:linear-gradient(180deg,var(--accent),#02a0e8);color:#fff;font-size:1.1rem;font-weight:600;cursor:pointer;box-shadow:0 6px 18px rgba(2,136,209,0.3);transition:transform .15s ease, box-shadow .15s ease;font-family:'Anton',sans-serif;letter-spacing:1px;text-transform:uppercase;}
+    .cover button:hover {transform:scale(1.05);box-shadow:0 8px 22px rgba(255,255,255,0.4);}
+    .cover.hidden { opacity:0; visibility:hidden; pointer-events:none; }
+    .top-box {max-width:860px;margin:28px auto 8px;background:var(--card-bg);border-radius:18px;padding:18px;box-shadow:0 10px 30px rgba(3,34,60,0.12);display:flex;justify-content:center;align-items:center;}
+    .top-box img {width:100%;max-width:520px;border-radius:14px;}
+    .top-caption {text-align:center;margin-top:10px;font-style:italic;color:var(--accent);font-weight:500;font-size:0.95rem;}
+    .slideshow-container {max-width:860px;position:relative;margin:20px auto;border-radius:16px;overflow:hidden;box-shadow:0 8px 28px rgba(3,34,60,0.1);}
+    .slide { display:none; animation:fade 1.5s ease-in-out; }
+    .slide img { width:100%; border-radius:16px; vertical-align:middle; }
+    @keyframes fade { from{opacity:0.4} to{opacity:1} }
+    .dots {text-align:center;margin-top:1px;}
+    .dot {height:8px;width:8px;margin:0 4px;background-color:#bbb;border-radius:50%;display:inline-block;transition:background-color 0.4s ease;}
+    .active-dot {background-color:#0277bd;}
+    .hero {margin:20px auto;max-width:1000px;border-radius:16px;overflow:hidden;box-shadow:0 8px 28px rgba(3,34,60,0.1);}
+    .hero-header {padding:56px 24px;background-image:url("https://media.istockphoto.com/id/1188783482/vector/seamless-pattern-with-baby-accessories-for-baby-boys.jpg?s=612x612&w=0&k=20&c=U4mRVVLAQcl_AIF4qC1H5lo26hDreeNQXZVmG4b6v6M=");background-size:cover;background-position:center;color:#0277bd;text-align:center;}
+    .hero-header h1 {margin:0 0 6px;font-family:"Great Vibes","Brush Script MT",cursive;font-size:60px;text-shadow:0 4px 18px rgba(2,40,76,0.45);color:white;}
+    #countdown {font-family:"League Spartan",sans-serif;color:#0277bd;font-weight:700;margin-top:25px;display:flex;justify-content:center;gap:35px;}
+    .time-box {text-align:center;font-size:1.5rem;position:relative;color:#0277bd;}
+    .time-box .underline {width:50px;height:2px;background:#0277bd;margin:6px auto;}
+    .time-box span {display:block;font-size:0.9rem;margin-top:6px;letter-spacing:1px;color:#0277bd;}
+    .card {background:var(--card-bg);border-radius:14px;padding:22px;margin:-40px auto 0;max-width:820px;box-shadow:0 6px 24px rgba(3,34,60,0.08);}
+    .details {display:flex;flex-direction:column;gap:10px;padding-bottom:10px;font-family:"Cormorant Garamond",serif;}
+    .details .line {font-size:1.1rem;color:#203a57;}
+    .details .line strong {color:var(--accent);margin-right:6px;font-weight:600;}
+    .details .value {color:#01579b;font-weight:600;}
+    a.map-link {color:#0277bd;text-decoration:underline;font-weight:600;}
+    form.rsvp {margin-top:14px;display:flex;flex-direction:column;gap:12px;font-family:"Cormorant Garamond",serif;}
+    .row { display:flex; gap:12px; }
+    .row .col { flex:1; }
+    input[type=text],input[type=email],textarea {width:100%;padding:12px 14px;border-radius:10px;border:1px solid #cee7f7;font-size:1rem;outline:none;font-family:"Cormorant Garamond",serif;}
+    textarea { min-height:90px; resize:vertical; }
+    .btn {display:inline-block;padding:12px 18px;border-radius:10px;background:linear-gradient(180deg,var(--accent),#02a0e8);color:white;font-weight:600;border:none;cursor:pointer;box-shadow:0 6px 18px rgba(2,136,209,0.28);transition:transform .12s ease,box-shadow .12s ease;text-decoration:none;text-align:center;}
+    .btn:hover {transform:translateY(-3px);box-shadow:0 12px 30px rgba(2,136,209,0.22);}
+    footer {margin-top:22px;text-align:center;color:var(--sky-deep);font-style:italic;}
+  </style>
+</head>
+<body>
+  <audio id="bgMusic" loop>
+    <source src="https://costly-crimson-x1izc2k3xy.edgeone.app/Taylor%20Swift%20-%20Never%20Grow%20Up%20(Taylor%27s%20Version)%20(Lyric%20Video).mp3" type="audio/mpeg">
+  </audio>
+  <div class="loading-screen" id="loading">
+    <img src="https://media.tenor.com/_lX26dZt6mwAAAAj/sui-suii.gif" alt="Loading...">
+  </div>
+  <div class="cover" id="cover">
+    <h1>You are invited</h1><h1>to</h1><h1>Reign Marcuz's</h1><h1>Christening</h1>
+    <button onclick="openInvite()">Open</button>
+  </div>
+  <div class="top-box">
+    <img src="https://i.imgur.com/cdKbcwt.png" alt="Reign Marcuz">
+  </div>
+  <div class="top-caption">Our little blessing — Reign Marcuz 💙</div>
+  <div class="slideshow-container">
+    <div class="slide"><img src="https://i.imgur.com/rcjAYCO.jpeg" alt="Baby 1"></div>
+    <div class="slide"><img src="https://i.imgur.com/G4U2VHy.jpeg" alt="Baby 2"></div>
+    <div class="slide"><img src="https://i.imgur.com/C9Pvdmm.jpeg" alt="Baby 3"></div>
+    <div class="slide"><img src="https://i.imgur.com/Ed74oyy.jpeg" alt="Baby 4"></div>
+    <div class="slide"><img src="https://i.imgur.com/SDV9eOY.jpeg" alt="Baby 5"></div>
+    <div class="slide"><img src="https://i.imgur.com/QeEnbMM.jpeg" alt="Baby 6"></div>
+    <div class="slide"><img src="https://i.imgur.com/zhFFKP7.jpeg" alt="Baby 7"></div>
+  </div>
+  <div class="dots">
+    <span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span>
+  </div>
+  <div class="hero">
+    <div class="hero-header">
+      <h1>Christening</h1><h1>of</h1><h1>Reign Marcuz</h1>
+      <p>You're invited to celebrate this blessed day</p><div id="countdown"></div>
+    </div>
+    <div class="card">
+      <div class="details">
+        <div class="line"><strong>Date:</strong> <span class="value">November 30, 2025</span></div>
+        <div class="line"><strong>Time:</strong> <span class="value">11:30 AM</span></div>
+        <div class="line"><strong>Venue:</strong> <a class="map-link" href="https://maps.app.goo.gl/RphNTVK7o1Bvzmr56" target="_blank">San Roque Cathedral - Caloocan</a></div>
+        <div class="line"><strong>Reception:</strong> <a class="map-link" href="https://maps.app.goo.gl/BLBuF1WyecTZ16gbA" target="_blank">Tabilog Events Place - Caloocan</a></div>
+      </div>
+      <form class="rsvp" action="mailto:reignmarcuzbolos@gmail.com?subject=MarcuzChristening" method="post" enctype="text/plain">
+        <div class="row">
+          <div class="col"><input type="text" name="Name:" placeholder="Your Full Name" required></div>
+          <div class="col"><input type="email" name="Email:" placeholder="Your Email" required></div>
+        </div>
+        <textarea name="Message:" placeholder="Message / Number of guests (e.g., 2)"></textarea>
+        <button type="submit" class="btn">Send RSVP</button>
+      </form>
+      <footer>Thank you for being part of Reign Marcuz's special day 💙</footer>
+    </div>
+  </div>
+  <script>
+    window.addEventListener("load", () => {
+      const loading = document.getElementById("loading");
+      setTimeout(() => loading.classList.add("hidden"), 1200);
+    });
+    function openInvite(){
+      document.getElementById('cover').classList.add('hidden');
+      document.getElementById('bgMusic').play();
+    }
+    let slideIndex = 0;
+    function showSlides(){
+      let slides = document.getElementsByClassName("slide");
+      let dots = document.getElementsByClassName("dot");
+      for(let i=0;i<slides.length;i++){slides[i].style.display="none";}
+      slideIndex++;
+      if(slideIndex>slides.length){slideIndex=1}
+      for(let i=0;i<dots.length;i++){dots[i].classList.remove("active-dot");}
+      slides[slideIndex-1].style.display="block";
+      dots[slideIndex-1].classList.add("active-dot");
+      setTimeout(showSlides,3000);
+    }
+    showSlides();
+    const eventDate = new Date("November 30, 2025 11:30:00").getTime();
+    const countdown = document.getElementById("countdown");
+    setInterval(function(){
+      const now = new Date().getTime();
+      const distance = eventDate - now;
+      if (distance < 0) {
+        countdown.innerHTML = "The special day has arrived! 💙";
+        return;
+      }
+      const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const mins = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+      const secs = Math.floor((distance % (1000 * 60)) / 1000);
+      countdown.innerHTML = `<div class="time-box">${days}<div class="underline"></div><span>DAYS</span></div>
+        <div class="time-box">${hours}<div class="underline"></div><span>HOURS</span></div>
+        <div class="time-box">${mins}<div class="underline"></div><span>MINUTES</span></div>
+        <div class="time-box">${secs}<div class="underline"></div><span>SECONDS</span></div>`;
+    }, 1000);
+  </script>
+</body>
+</html>
